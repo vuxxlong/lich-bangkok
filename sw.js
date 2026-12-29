@@ -8,7 +8,7 @@ self.addEventListener('fetch',e=>{
   if(!nha&&!NGOAI.includes(u.origin))return;
   e.respondWith((async()=>{
     const c=await caches.open(KHO),khoa=q.mode==='navigate'?'./':q,cu=await c.match(khoa);
-    const moi=fetch(q).then(r=>{if(r.ok||r.type==='opaque')c.put(khoa,r.clone());return r});
+    const moi=(q.mode==='navigate'?fetch(u.href.split('#')[0],{cache:'no-cache'}):fetch(q)).then(r=>{if(r.ok||r.type==='opaque')c.put(khoa,r.clone());return r});
     if(!nha&&cu){moi.catch(()=>{});return cu}
     if(!cu)return moi;
     return Promise.race([moi.catch(()=>cu),new Promise(x=>setTimeout(()=>x(cu),4000))]);

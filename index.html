@@ -38,7 +38,7 @@ body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center
   const hoi=t=>{$('tin').textContent=t;$('nhap').hidden=false;$('nhap').onsubmit=e=>{e.preventDefault();const k=lay($('ma').value);if(!k){$('tin').textContent='Link này thiếu phần mã sau dấu #. Chép lại nguyên link nhóm gửi nhé.';return}location.hash=k;$('nhap').hidden=true;mo(k)}};
   async function mo(k){
     $('tin').textContent='Đang mở lịch';let goi;
-    try{const r=await fetch('app.bin');if(!r.ok)throw 0;goi=new Uint8Array(await r.arrayBuffer())}
+    try{const r=await fetch('app.bin',{cache:'no-cache'});if(!r.ok)throw 0;goi=new Uint8Array(await r.arrayBuffer())}
     catch(e){$('tin').textContent='Chưa tải được, kiểm tra mạng rồi mở lại nhé.';return}
     let html;
     try{const b=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),K=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
